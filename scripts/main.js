@@ -58,7 +58,7 @@ Hooks.once("setup", () => {
     config: true,
     type: String,
     choices: Object.fromEntries([{ id: NO_SKIN, label: "ORNATUS.Picker.None" }, ...listSkins()].map(s => [s.id, s.label])),
-    default: "nocturne",
+    default: "elysium",
     onChange: dressOpenSheets
   });
   game.settings.register(MODULE_ID, "playersChoose", {
