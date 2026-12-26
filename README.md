@@ -35,6 +35,8 @@ https://github.com/quill-and-seal/Ornatus/releases/latest/download/module.json
 
 **World of Darkness 20th** (`worldofdarkness`) est réglé en détail : la couleur suit la lignée (vampire, garou, mage…).
 
+Les fiches **PC** et les anciennes fiches « deprecated » sont prises en charge. Pour un nouveau personnage, choisis le type **PC**.
+
 Sur ce système, Élysée montre aussi le portrait de l'acteur, son identité, ses disciplines ou sphères et ses historiques à côté des attributs. Ces rappels sont en lecture seule. Il faut une fenêtre de navigateur d'au moins 1250 px de large ; en dessous, la fiche garde le style sans le portrait.
 
 **Les autres systèmes** reçoivent les couleurs, les polices et les fonds. Le module corrige les textes qui deviendraient illisibles, mais le résultat n'est pas réglé à la main.

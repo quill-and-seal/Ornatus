@@ -24,20 +24,44 @@ const make = (tag, className, text) => {
   return e;
 };
 
+/** Classes this file puts on the system's own elements, for the CSS to lay them out. */
+const MARKS = ["ornatus-portrait-sheet", "ornatus-glance", "ornatus-through", "ornatus-virtues", "ornatus-pools", "ornatus-health"];
+
+/** The main tab, on the current PC sheet and on the older sheets, one per line. */
+const MAIN_TAB = 'section[data-tab="stats"] .sheet-inner-area, .sheet-body > .tab.core';
+
 export function undecorate(element) {
   for (const e of element.querySelectorAll(".ornatus-decor")) e.remove();
-  element.classList.remove("ornatus-portrait-sheet");
+  element.classList.remove(...MARKS);
+  for (const e of element.querySelectorAll(MARKS.map(m => `.${m}`).join())) e.classList.remove(...MARKS);
 }
 
 export function decorate(element, actor, skin) {
   undecorate(element);
-  // Only the current PC sheet: the older ones have another layout.
-  if (!DECOR[game.system.id]?.has(skin) || !element.classList.contains("pc-actor")) return;
+  const content = element.querySelector(".window-content");
+  if (!DECOR[game.system.id]?.has(skin) || !content || !element.classList.contains("wod-sheet")) return;
   element.classList.add("ornatus-portrait-sheet");
-  element.append(portrait(actor, element));
-  const stats = element.querySelector('section[data-tab="stats"] .sheet-inner-area');
-  stats?.prepend(identity(element));
-  stats?.append(...ratings(element, actor));
+  content.append(portrait(actor, element));
+  const main = element.querySelector(MAIN_TAB);
+  if (!main || !markColumns(main)) return;
+  main.classList.add("ornatus-glance");
+  main.prepend(identity(element));
+  main.append(...ratings(element, actor));
+}
+
+/**
+ * The third block holds up to three columns, health last: an older sheet whose variant is not chosen yet only has health.
+ * Mark them, so that the CSS can place each one on its own.
+ */
+function markColumns(main) {
+  const health = main.querySelectorAll(":scope > .sheet-area")[2]?.querySelector("div.healthBox");
+  if (!health) return false;
+  const others = [...health.parentElement.children].filter(e => e !== health);
+  health.classList.add("ornatus-health");
+  others[0]?.classList.add("ornatus-virtues");
+  others[1]?.classList.add("ornatus-pools");
+  for (let e = health.parentElement; e !== main; e = e.parentElement) e.classList.add("ornatus-through");
+  return true;
 }
 
 function portrait(actor, element) {
@@ -63,7 +87,7 @@ function portrait(actor, element) {
  * What the sheet's own bio tab shows this user, and nothing more: the system already hid what they may not see.
  */
 function bioFields(element) {
-  return [...element.querySelectorAll('section[data-tab="bio"] .bioInformationArea')].map(area => {
+  return [...element.querySelectorAll(':is(section, .sheet-body > .tab)[data-tab="bio"] .bioInformationArea')].map(area => {
     const field = area.querySelector("input, select");
     const value = field instanceof HTMLSelectElement ? field.selectedOptions[0]?.textContent : field?.value;
     return {
@@ -89,8 +113,11 @@ function identity(element) {
 }
 
 function ratings(element, actor) {
+  const nav = element.querySelector("nav.sheet-tabs");
+  // Someone who only sees the bio tab gets nothing more here.
+  if (!nav?.querySelector(':is([data-tab="stats"], [data-tab="core"])')) return [];
   const block = (tab, name, items) => {
-    if (!items.length || !element.querySelector(`nav [data-tab="${tab}"]`)) return null;
+    if (!items.length) return null;
     const aside = make("aside", `ornatus-decor ornatus-ratings ornatus-ratings-${tab}`);
     aside.append(make("div", "ornatus-heading", name));
     for (const { name, value, max } of items.sort((a, b) => a.name.localeCompare(b.name))) {
@@ -108,9 +135,9 @@ function ratings(element, actor) {
   const powers = all.filter(i => i.type === "Power" && RATED_POWERS.has(i.system.type)).map(i => rated(i, i.system.value));
   const spheres = all.filter(i => i.type === "Sphere" && i.system.value > 0).map(i => rated(i, i.system.value));
   const backgrounds = all.filter(i => i.type === "Feature" && i.system.type === "wod.types.background").map(i => rated(i, i.system.level));
-  const tabTitle = tab => element.querySelector(`nav [data-tab="${tab}"]`)?.title ?? "";
+  const powersTitle = nav.querySelector('[data-tab="powers"]')?.title || game.i18n.localize("wod.tab.power");
   return [
-    block("powers", powers.every(p => p.type === "wod.types.discipline") && powers.length ? game.i18n.localize("wod.tab.disciplines") : tabTitle("powers"), [...powers, ...spheres]),
+    block("powers", powers.every(p => p.type === "wod.types.discipline") && powers.length ? game.i18n.localize("wod.tab.disciplines") : powersTitle, [...powers, ...spheres]),
     block("feature", game.i18n.localize("wod.types.background"), backgrounds)
   ].filter(Boolean);
 }

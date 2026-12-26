@@ -73,8 +73,6 @@
 /* Blocks */
 [data-ornatus].wod-sheet .sheet-inner-area { box-sizing: border-box; width: 870px; }
 [data-ornatus].wod-sheet .sheet-inner-area > .sheet-area { box-sizing: border-box; max-width: 100%; }
-/* The older sheets are 900px wide, with their own margins. */
-[data-ornatus].wod-sheet:not(.pc-actor) .sheet-inner-area { width: 830px; }
 [data-ornatus].wod-sheet .sheet-area {
   background: var(--or-panel);
   border: 1px solid var(--or-line);
@@ -198,3 +196,22 @@
 [data-ornatus="dossier"].wod-sheet .headlineNormal { font-size: .85rem; }
 [data-ornatus="dossier"].wod-sheet .resource-value { white-space: nowrap; word-spacing: -.3em; }
 [data-ornatus="dossier"].wod-sheet .healthBox > .headlineGroup { font-size: .95rem; }
+
+/* ---- The older sheets, one per line ("deprecated"): the page IS the tab, between two floating columns of icons.
+   They come last so that they win over each skin's own page. ---- */
+[data-ornatus].wod-sheet:where(:not(.pc-actor)) .sheet-body > .sheet-inner-area {
+  box-sizing: border-box;
+  margin: 0 44px;
+  max-width: none;
+  padding-left: 0;
+  width: auto;
+}
+[data-ornatus].wod-sheet:where(:not(.pc-actor)) .sheet-area { max-width: none; }
+/* Always above the page, or it would swallow the clicks. */
+[data-ornatus].wod-sheet:where(:not(.pc-actor)) .sheet-body > :is(.navigation, .pullRight) { position: relative; z-index: 1; }
+/* As a flex box, this title would drop below the icons. */
+[data-ornatus].wod-sheet:where(:not(.pc-actor)) .sheet-body > .sheet-headline { display: block; }
+[data-ornatus].wod-sheet:where(:not(.pc-actor)) .attribute-rowheight { display: flow-root; height: auto; min-height: 21px; }
+[data-ornatus="dossier"].wod-sheet:where(:not(.pc-actor)) .sheet-body > .sheet-inner-area { padding: 14px 6px 14px 34px; }
+[data-ornatus="velin"].wod-sheet:where(:not(.pc-actor)) .sheet-body > .sheet-inner-area { padding: 12px 6px; }
+[data-ornatus].wod-sheet:where(:not(.pc-actor)) .healthBox > .headlineGroup { margin-top: 6px !important; }
