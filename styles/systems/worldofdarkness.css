@@ -1,0 +1,200 @@
+/* World of Darkness 20th (system id "worldofdarkness"): PC sheet and the older per-line sheets. */
+
+/* Each line lends its colour to the skin. */
+[data-ornatus].wod-sheet {
+  --or-tint: #2f6f9f;
+  --main-font: var(--or-font-body);
+  --main-full-color: var(--or-accent);
+  --main-mid-color: var(--or-line);
+  --main-dim-color: color-mix(in oklab, var(--or-accent), transparent 85%);
+  --main-wod-banner: none;
+  --main-wod-banner-small: none;
+  --sheet-background-color: transparent;
+  --headline-normal-weight: 400;
+}
+[data-ornatus].wod-sheet.vampire { --or-tint: #8c1220; }
+[data-ornatus].wod-sheet.werewolf { --or-tint: #8a5413; }
+[data-ornatus].wod-sheet.mage { --or-tint: #6b2f7d; }
+[data-ornatus].wod-sheet.changeling { --or-tint: #2a5ca5; }
+[data-ornatus].wod-sheet.hunter { --or-tint: #b0431a; }
+[data-ornatus].wod-sheet.demon { --or-tint: #b8560c; }
+[data-ornatus].wod-sheet.wraith { --or-tint: #2f8a6b; }
+[data-ornatus].wod-sheet.mummy { --or-tint: #8a7808; }
+[data-ornatus].wod-sheet.exalted { --or-tint: #a92c26; }
+[data-ornatus].wod-sheet.creature { --or-tint: #5d5b5b; }
+
+[data-ornatus].wod-sheet .modern,
+[data-ornatus].wod-sheet .victorian,
+[data-ornatus].wod-sheet .darkages {
+  --main-wod-banner: none;
+  --main-wod-banner-small: none;
+}
+[data-ornatus].wod-sheet > .window-content { background: var(--or-bg); }
+
+/* Titles */
+[data-ornatus].wod-sheet :is(.splatFont, .headlineGroup, .sheet-headline, .headlineText, nav) { font-family: var(--or-font-title); }
+[data-ornatus].wod-sheet .sheet-headline {
+  align-items: center;
+  color: var(--or-title);
+  display: flex;
+  font-size: 1.75rem;
+  gap: 10px;
+  justify-content: center;
+  letter-spacing: var(--or-title-spacing);
+  line-height: 1.1;
+  margin-block: 4px 8px;
+  text-transform: var(--or-title-case);
+}
+[data-ornatus].wod-sheet .sheet-banner-small.sheet-headline { font-size: 1.35rem; min-width: 0; }
+[data-ornatus].wod-sheet :is(.sheet-banner, .sheet-banner-small) { background: none; border-radius: 0; max-width: none; }
+[data-ornatus].wod-sheet .sheet-banner-text { background: none; border-radius: 0; width: auto; }
+[data-ornatus].wod-sheet :is(.sheet-banner, .sheet-banner-small)::before,
+[data-ornatus].wod-sheet :is(.sheet-banner, .sheet-banner-small)::after {
+  background: linear-gradient(to left, var(--or-accent), transparent);
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+[data-ornatus].wod-sheet :is(.sheet-banner, .sheet-banner-small)::after { background: linear-gradient(to right, var(--or-accent), transparent); }
+[data-ornatus].wod-sheet .headlineGroup:not(.sheet-headline) {
+  color: var(--or-accent);
+  font-size: 1.15rem;
+  letter-spacing: var(--or-title-spacing);
+  padding-bottom: 3px;
+}
+
+/* Text */
+[data-ornatus].wod-sheet .headlineNormal { color: var(--or-ink); font-size: .9rem; font-weight: 400; }
+[data-ornatus].wod-sheet .information-area { color: var(--or-muted); font-size: .75rem; }
+[data-ornatus].wod-sheet .vrollable:is(:hover, :focus) { color: var(--or-accent); text-shadow: none; }
+[data-ornatus].wod-sheet .specialty-trait-name i { color: var(--or-accent); }
+[data-ornatus].wod-sheet .specialty-caption { color: var(--or-muted); }
+
+/* Blocks */
+[data-ornatus].wod-sheet .sheet-inner-area { box-sizing: border-box; width: 870px; }
+[data-ornatus].wod-sheet .sheet-inner-area > .sheet-area { box-sizing: border-box; max-width: 100%; }
+/* The older sheets are 900px wide, with their own margins. */
+[data-ornatus].wod-sheet:not(.pc-actor) .sheet-inner-area { width: 830px; }
+[data-ornatus].wod-sheet .sheet-area {
+  background: var(--or-panel);
+  border: 1px solid var(--or-line);
+  border-radius: 2px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+}
+[data-ornatus].wod-sheet .sheet-area.flex-columns { min-height: 0; }
+[data-ornatus].wod-sheet .area-box { margin-top: 0; }
+[data-ornatus].wod-sheet :is(.item-row-area, .feature-itemlistarea) { background: none; border-color: var(--or-line); }
+[data-ornatus].wod-sheet .headlineRow { border-bottom: 1px solid var(--or-accent); color: var(--or-accent); font-size: .85rem; }
+[data-ornatus].wod-sheet .headlineRow.headlineList { font-family: var(--or-font-body); }
+
+/* Rows of traits: a leader from the name to the dots */
+[data-ornatus].wod-sheet :is(.ability-statArea > .clearareaBox, .attribute-rowheight, .virtue-row) {
+  background: linear-gradient(to right, var(--or-line) 1px, transparent 1px) 0 calc(100% - 4px) / 5px 1px repeat-x;
+}
+[data-ornatus].wod-sheet .ability-statArea > .clearareaBox { min-height: 20px; }
+[data-ornatus].wod-sheet .virtue-row { min-height: 24px; overflow: hidden; }
+
+/* Names and dots on one line */
+[data-ornatus].wod-sheet :is(.ability-statArea, .attribute-statArea, .virtue-row) .resource-value { translate: 0 3px; }
+
+/* Dots: value */
+[data-ornatus].wod-sheet .resource-value .resource-value-step {
+  background: var(--or-dot-off);
+  border: 1px solid var(--or-dot-line);
+  border-radius: var(--or-dot-radius);
+  rotate: var(--or-dot-turn);
+  scale: .82;
+}
+[data-ornatus].wod-sheet .resource-value .resource-value-step.active {
+  background: var(--or-dot-on);
+  box-shadow: var(--or-dot-glow);
+}
+/* Boxes: pools */
+[data-ornatus].wod-sheet .resource-counter:not(.healthbox, .health) .resource-value-step {
+  background: var(--or-dot-off);
+  border: 1px solid var(--or-dot-line);
+  border-radius: 1px;
+}
+[data-ornatus].wod-sheet .resource-counter:not(.healthbox, .health) .resource-value-step[data-state="x"] {
+  background: linear-gradient(45deg, transparent 43%, var(--or-ink) 45% 55%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, var(--or-ink) 45% 55%, transparent 57%),
+    color-mix(in oklab, var(--or-accent), transparent 45%);
+}
+/* Health keeps the system's warning colours: they carry a meaning. */
+[data-ornatus].wod-sheet span.healthBox { border-color: var(--or-dot-line); }
+
+/* Experience */
+[data-ornatus].wod-sheet .healthBox > .headlineGroup {
+  align-items: baseline;
+  display: flex;
+  font-size: 1.3rem;
+  gap: 8px;
+  justify-content: center;
+  padding-left: 0 !important;
+  white-space: nowrap;
+}
+[data-ornatus].wod-sheet .total.experienceValue { color: var(--or-accent); font-size: 1.5rem; margin: 0; }
+
+/* Icons: the system draws them as inline SVG, a plate then a white glyph */
+[data-ornatus].wod-sheet :is(.navicon, .macroBtn, .tabs .item) svg > path:first-child { fill: var(--or-icon-plate, var(--or-tint)); }
+[data-ornatus].wod-sheet :is(.navicon, .macroBtn, .tabs .item) svg g path { fill: var(--or-icon-glyph, #fff); }
+[data-ornatus].wod-sheet .tabs :is(.actorv2, .item).active { box-shadow: 0 0 0 2px var(--or-accent); border-radius: 3px; }
+[data-ornatus].wod-sheet :is(.lock-btn, .specialty-toggle) { background: var(--or-icon-plate, var(--or-tint)); color: var(--or-icon-glyph, #fff); }
+[data-ornatus].wod-sheet .createicon { color: var(--or-accent); }
+
+/* Bio */
+[data-ornatus].wod-sheet .floating-label-group .floating-label { color: var(--or-accent); }
+[data-ornatus].wod-sheet .textarea { background: var(--or-field); border-color: var(--or-line); color: var(--or-ink); }
+
+/* ---- Nocturne ---- */
+[data-ornatus="nocturne"].wod-sheet {
+  --or-icon-plate: color-mix(in oklab, var(--or-tint), #0b080b 45%);
+  --or-icon-glyph: #f0dfc8;
+}
+[data-ornatus="nocturne"].wod-sheet .sheet-headline { font-size: 2.1rem; text-shadow: 0 0 14px var(--or-accent); }
+[data-ornatus="nocturne"].wod-sheet .sheet-banner-small.sheet-headline { font-size: 1.6rem; }
+[data-ornatus="nocturne"].wod-sheet .headlineGroup:not(.sheet-headline) { font-size: 1.35rem; }
+[data-ornatus="nocturne"].wod-sheet .sheet-area { box-shadow: inset 0 0 0 3px #0a070a, inset 0 0 0 4px var(--or-line), 0 4px 14px #0008; padding: 12px 14px; }
+[data-ornatus="nocturne"].wod-sheet .headlineNormal { font-size: 1rem; }
+[data-ornatus="nocturne"].wod-sheet .information-area { font-size: .85rem; }
+
+/* ---- Vélin ---- */
+[data-ornatus="velin"].wod-sheet { --or-icon-plate: #3b2412; --or-icon-glyph: #f0dcae; }
+[data-ornatus="velin"].wod-sheet .sheet-area { border: 0; border-top: 0; padding-block: 4px; }
+[data-ornatus="velin"].wod-sheet .sheet-inner-area { border: 4px double #5b3a1cb0; box-shadow: 0 0 0 5px #5b3a1c14, inset 0 0 30px #6b3f1522; box-sizing: border-box; margin: 6px; padding: 12px 6px; width: 860px; }
+[data-ornatus="velin"].wod-sheet .sheet-area + .sheet-area::before {
+  background: #5b3a1c; content: ""; height: 14px; margin: 0 auto 6px;
+  mask: var(--or-shape-fleuron) center / contain no-repeat; width: 90px;
+}
+[data-ornatus="velin"].wod-sheet .sheet-headline { font-size: 1.9rem; }
+[data-ornatus="velin"].wod-sheet .sheet-banner-small.sheet-headline { font-size: 1.45rem; }
+[data-ornatus="velin"].wod-sheet .headlineGroup:not(.sheet-headline) { color: var(--or-deep); font-size: 1.2rem; }
+[data-ornatus="velin"].wod-sheet .headlineNormal { font-size: .95rem; }
+[data-ornatus="velin"].wod-sheet .information-area { font-size: .85rem; }
+
+/* ---- Dossier ---- */
+[data-ornatus="dossier"].wod-sheet { --or-icon-plate: #2b2822; --or-icon-glyph: #f3eee0; }
+[data-ornatus="dossier"].wod-sheet .sheet-inner-area {
+  background: radial-gradient(circle at 16px 50%, #a98650 6px, #0003 6.5px 7px, transparent 7.5px) 0 0 / 32px 150px repeat-y, var(--or-panel);
+  box-shadow: 0 1px 0 #fff inset, 3px 4px 10px #0006, 6px 7px 0 -2px #e7dfcb, 7px 8px 6px -2px #0005;
+  box-sizing: border-box;
+  margin-top: 12px;
+  min-height: 780px;
+  padding: 14px 6px 14px 34px;
+  position: relative;
+  width: 870px;
+}
+[data-ornatus="dossier"].wod-sheet .sheet-inner-area::before {
+  background: var(--or-shape-clip) center / contain no-repeat; content: ""; height: 74px; left: 60px; position: absolute; top: -11px; width: 28px;
+}
+[data-ornatus="dossier"].wod-sheet .sheet-area { background: none; border: 0; padding: 4px 6px; }
+[data-ornatus="dossier"].wod-sheet .sheet-headline { font-size: 1.3rem; }
+[data-ornatus="dossier"].wod-sheet .sheet-banner-small.sheet-headline { font-size: 1.05rem; }
+[data-ornatus="dossier"].wod-sheet .sheet-banner.sheet-headline .sheet-banner-text { background: #23211d; color: #f3eee0; padding: 6px 12px 2px; }
+[data-ornatus="dossier"].wod-sheet :is(.sheet-banner, .sheet-banner-small)::before,
+[data-ornatus="dossier"].wod-sheet :is(.sheet-banner, .sheet-banner-small)::after { background: #23211d; }
+[data-ornatus="dossier"].wod-sheet .headlineGroup:not(.sheet-headline) { font-size: .95rem; text-transform: uppercase; }
+[data-ornatus="dossier"].wod-sheet .headlineNormal { font-size: .85rem; }
+[data-ornatus="dossier"].wod-sheet .resource-value { white-space: nowrap; word-spacing: -.3em; }
+[data-ornatus="dossier"].wod-sheet .healthBox > .headlineGroup { font-size: .95rem; }

@@ -1,0 +1,16 @@
+{
+  "ORNATUS.Skin.nocturne": "Nocturne",
+  "ORNATUS.Skin.velin": "Vellum",
+  "ORNATUS.Skin.dossier": "Dossier",
+  "ORNATUS.Skin.elysium": "Elysium",
+  "ORNATUS.Decor.Identity": "Character",
+  "ORNATUS.Picker.Title": "Sheet skin",
+  "ORNATUS.Picker.Open": "Change skin",
+  "ORNATUS.Picker.Default": "The table's skin",
+  "ORNATUS.Picker.None": "Original sheet",
+  "ORNATUS.Picker.Everyone": "Use this skin for the whole table",
+  "ORNATUS.Settings.Default.Name": "The table's skin",
+  "ORNATUS.Settings.Default.Hint": "Worn by every sheet that has no skin of its own.",
+  "ORNATUS.Settings.Players.Name": "Players choose their skin",
+  "ORNATUS.Settings.Players.Hint": "Each player can change the skin of the characters they own, from the sheet's header."
+}

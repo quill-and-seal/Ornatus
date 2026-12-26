@@ -1,0 +1,6 @@
+.ornatus-picker .window-content { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); }
+.ornatus-picker .ornatus-card { display: flex; flex-direction: column; gap: 6px; height: auto; padding: 6px; }
+.ornatus-picker .ornatus-card[aria-pressed="true"] { outline: 2px solid var(--color-border-highlight, #ff6400); }
+.ornatus-picker .ornatus-sample { border: 1px solid #0006; border-radius: 3px; display: grid; font-size: 2rem; height: 72px; place-content: center; width: 100%; }
+.ornatus-picker .ornatus-sample[data-ornatus] { background: var(--or-bg); color: var(--or-title); font-family: var(--or-font-title); }
+.ornatus-picker .ornatus-everyone { grid-column: 1 / -1; }

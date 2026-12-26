@@ -1,0 +1,116 @@
+/* A skin is only this: a list of values. The layout rules live in generic.css and systems/. */
+
+[data-ornatus] {
+  --or-tint: #7a1520;            /* colour of the character's line, set by the system file */
+  --or-dot-radius: 50%;
+  --or-dot-turn: 0deg;
+  --or-frame: none;
+  --or-title-case: none;
+  --or-title-spacing: 0;
+}
+
+/* Nocturne: velvet, candlelight, blackletter */
+[data-ornatus="nocturne"] {
+  color-scheme: dark;
+  --or-accent: color-mix(in oklab, var(--or-tint), #ff8d7a 28%);
+  --or-deep: color-mix(in oklab, var(--or-tint), #08060a 62%);
+  --or-bg: radial-gradient(120% 70% at 50% -8%, color-mix(in oklab, var(--or-tint), transparent 35%), transparent 70%),
+    radial-gradient(90% 60% at 50% 115%, color-mix(in oklab, var(--or-tint), transparent 65%), transparent 70%),
+    var(--or-tex-damask), #0f0b0f;
+  --or-paper: #0f0b0f;
+  --or-ink: #e9dfd2;
+  --or-title: #f6ebd9;
+  --or-muted: #a99b90;
+  --or-line: color-mix(in oklab, var(--or-accent), transparent 55%);
+  --or-panel: linear-gradient(#0a070acc, #0a070a99);
+  --or-field: #00000066;
+  --or-on-accent: #fff5ea;
+  --or-bar: linear-gradient(#1a1216, #0b080b);
+  --or-bar-ink: #f6ebd9;
+  --or-font-title: "Ornatus Gotisch", serif;
+  --or-font-body: "Ornatus Garamond", Georgia, serif;
+  --or-dot-radius: 1px;
+  --or-dot-turn: 45deg;
+  --or-dot-off: #00000080;
+  --or-dot-line: color-mix(in oklab, var(--or-accent), #e9dfd2 35%);
+  --or-dot-on: linear-gradient(135deg, color-mix(in oklab, var(--or-accent), #fff 30%), var(--or-tint));
+  --or-dot-glow: 0 0 6px color-mix(in oklab, var(--or-accent), transparent 35%);
+}
+
+/* Vélin: old parchment, ink and rubric */
+[data-ornatus="velin"] {
+  color-scheme: light;
+  --or-accent: color-mix(in oklab, var(--or-tint), #3a1205 12%);
+  --or-deep: #3b2412;
+  --or-bg: radial-gradient(100% 90% at 50% 45%, transparent 55%, #6b3f1580 115%), var(--or-tex-stain), var(--or-tex-fibre), #ead9b4;
+  --or-paper: #ead9b4;
+  --or-ink: #2c1c0f;
+  --or-title: var(--or-accent);
+  --or-muted: #6d5233;
+  --or-line: #5b3a1c80;
+  --or-panel: none;
+  --or-field: #fff6dd80;
+  --or-on-accent: #fbeed0;
+  --or-bar: linear-gradient(#4a2d18, #2f1b0d);
+  --or-bar-ink: #f0dcae;
+  --or-font-title: "Ornatus Fell SC", "Ornatus Fell", serif;
+  --or-font-body: "Ornatus Fell", Georgia, serif;
+  --or-dot-off: transparent;
+  --or-dot-line: #3b2412;
+  --or-dot-on: radial-gradient(circle at 38% 35%, #5a3a22, #21130a 70%);
+  --or-dot-glow: 0 0 1px #21130a;
+}
+
+/* Dossier: a typed file in a manila folder */
+[data-ornatus="dossier"] {
+  color-scheme: light;
+  --or-accent: color-mix(in oklab, var(--or-tint), #b3121d 25%);
+  --or-deep: #26241f;
+  --or-bg: var(--or-tex-grain), linear-gradient(100deg, #d2b27c, #c9a76d 60%, #bb975b);
+  --or-paper: #cba96f;
+  --or-ink: #23211d;
+  --or-title: #1b1916;
+  --or-muted: #635d50;
+  --or-line: #23211d55;
+  --or-panel: var(--or-tex-grain), #f3eee0;
+  --or-field: #ffffff99;
+  --or-on-accent: #fff;
+  --or-bar: linear-gradient(#a98650, #94733f);
+  --or-bar-ink: #211a0e;
+  --or-font-title: "Ornatus Elite", monospace;
+  --or-font-body: "Ornatus Courier", "Courier New", monospace;
+  --or-title-case: uppercase;
+  --or-title-spacing: .06em;
+  --or-dot-radius: 0;
+  --or-dot-off: #fff;
+  --or-dot-line: #23211d;
+  --or-dot-on: linear-gradient(45deg, transparent 42%, #23211d 43% 57%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, #23211d 43% 57%, transparent 58%), #fff;
+  --or-dot-glow: none;
+}
+
+/* Élysée: pale parchment, gilding and small capitals, with the character's portrait melting into the page */
+[data-ornatus="elysium"] {
+  color-scheme: light;
+  --or-accent: color-mix(in oklab, var(--or-tint), #2a0c08 8%);
+  --or-deep: #1d1512;
+  --or-gold: #b08d4f;
+  --or-bg: radial-gradient(90% 80% at 62% 45%, transparent 60%, #5a45312e 120%), var(--or-tex-veil), var(--or-tex-fibre), #dcd4c8;
+  --or-paper: #d9d0c3;
+  --or-ink: #1d1613;
+  --or-title: #1d1512;
+  --or-muted: #64574b;
+  --or-line: #2b211a66;
+  --or-panel: none;
+  --or-field: #fffaf066;
+  --or-on-accent: #fbf3e2;
+  --or-bar: linear-gradient(#1b1512, #0d0a09);
+  --or-bar-ink: #d8bd86;
+  --or-font-title: "Ornatus Cormorant SC", "Ornatus Cormorant", serif;
+  --or-font-body: "Ornatus Garamond", Georgia, serif;
+  --or-title-spacing: .03em;
+  --or-dot-off: transparent;
+  --or-dot-line: #2b211a;
+  --or-dot-on: #17100d;
+  --or-dot-glow: none;
+}

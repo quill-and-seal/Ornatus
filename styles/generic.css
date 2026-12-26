@@ -1,0 +1,71 @@
+/* Any sheet, any system. Only colours, fonts and backgrounds: never size or position. */
+
+[data-ornatus] {
+  --color-text-primary: var(--or-ink);
+  --color-text-secondary: var(--or-muted);
+  --color-text-emphatic: var(--or-title);
+  --color-text-hyperlink: var(--or-accent);
+  --color-text-dark-primary: var(--or-ink);
+  --color-form-label: var(--or-ink);
+  --color-form-hint: var(--or-muted);
+  --color-border: var(--or-line);
+  --color-border-highlight: var(--or-accent);
+  --color-shadow-primary: var(--or-accent);
+  --color-scrollbar: var(--or-accent);
+  --input-text-color: var(--or-ink);
+  --input-background-color: var(--or-field);
+  --input-border-color: var(--or-line);
+  --button-text-color: var(--or-ink);
+  --button-border-color: var(--or-line);
+  --button-hover-background-color: var(--or-accent);
+  --button-hover-text-color: var(--or-on-accent);
+  --font-primary: var(--or-font-body);
+  color: var(--or-ink);
+  font-family: var(--or-font-body);
+  accent-color: var(--or-accent);
+  scrollbar-color: var(--or-accent) transparent;
+}
+
+[data-ornatus] > .window-header {
+  background: var(--or-bar);
+  color: var(--or-bar-ink);
+  border-bottom: 1px solid var(--or-line);
+}
+[data-ornatus] > .window-header .window-title {
+  color: var(--or-bar-ink);
+  font-family: var(--or-font-title);
+  font-size: 1.35rem;
+  letter-spacing: var(--or-title-spacing);
+}
+[data-ornatus] > .window-header .header-control { color: var(--or-bar-ink); }
+
+[data-ornatus] > .window-content,
+[data-ornatus].window-app > .window-content {
+  background: var(--or-bg);
+  color: var(--or-ink);
+}
+
+[data-ornatus] > .window-content :is(h1, h2, h3, h4) {
+  color: var(--or-title);
+  font-family: var(--or-font-title);
+  border-color: var(--or-line);
+}
+
+[data-ornatus] > .window-content :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+  background: var(--or-field);
+  border-color: var(--or-line);
+  color: var(--or-ink);
+  font-family: var(--or-font-body);
+}
+[data-ornatus] > .window-content :is(input, select, textarea):focus {
+  border-color: var(--or-accent);
+  box-shadow: 0 0 0 1px var(--or-accent);
+}
+[data-ornatus] > .window-content select option { background: Canvas; color: CanvasText; }
+
+[data-ornatus] > .window-content nav.tabs { border-color: var(--or-line); }
+[data-ornatus] > .window-content nav.tabs > a { color: var(--or-muted); font-family: var(--or-font-title); }
+[data-ornatus] > .window-content nav.tabs > a.active { color: var(--or-accent); text-shadow: none; }
+
+[data-ornatus] > .window-content :is(table, fieldset, hr) { border-color: var(--or-line); }
+[data-ornatus] > .window-content table { background: none; }

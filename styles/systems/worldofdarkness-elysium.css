@@ -1,0 +1,224 @@
+/* Élysée on World of Darkness 20th: the whole character at a glance. */
+
+[data-ornatus="elysium"].wod-sheet {
+  --or-icon-plate: #14100e;
+  --or-icon-glyph: #d8bd86;
+}
+
+/* ---- Titles, on every sheet ---- */
+[data-ornatus="elysium"].wod-sheet .sheet-headline,
+[data-ornatus="elysium"] .ornatus-heading {
+  align-items: center;
+  color: var(--or-title);
+  display: flex;
+  font: 700 1.3rem/1.1 var(--or-font-title);
+  gap: 10px;
+  justify-content: center;
+  letter-spacing: var(--or-title-spacing);
+  margin-block: 2px 5px;
+}
+[data-ornatus="elysium"].wod-sheet .sheet-banner-small.sheet-headline,
+[data-ornatus="elysium"] .ornatus-heading { font-size: 1.1rem; gap: 7px; }
+[data-ornatus="elysium"].wod-sheet :is(.sheet-banner, .sheet-banner-small)::before,
+[data-ornatus="elysium"].wod-sheet :is(.sheet-banner, .sheet-banner-small)::after,
+[data-ornatus="elysium"] .ornatus-heading::before,
+[data-ornatus="elysium"] .ornatus-heading::after {
+  background: #2b211a;
+  content: "";
+  flex: 0 1 110px;
+  height: 11px;
+  mask: var(--or-shape-arrow) right center / auto 11px no-repeat, linear-gradient(to left, #000, #0000) left center / calc(100% - 50px) 1px no-repeat;
+  min-width: 0;
+}
+[data-ornatus="elysium"].wod-sheet :is(.sheet-banner, .sheet-banner-small)::after,
+[data-ornatus="elysium"] .ornatus-heading::after { scale: -1 1; }
+[data-ornatus="elysium"].wod-sheet .sheet-banner-small::before,
+[data-ornatus="elysium"].wod-sheet .sheet-banner-small::after,
+[data-ornatus="elysium"] .ornatus-heading::before,
+[data-ornatus="elysium"] .ornatus-heading::after { flex-basis: 42px; }
+[data-ornatus="elysium"].wod-sheet .headlineGroup:not(.sheet-headline) { font-size: 1.05rem; font-weight: 700; padding-bottom: 2px; }
+[data-ornatus="elysium"].wod-sheet .headlineNormal { font-size: .92rem; }
+[data-ornatus="elysium"].wod-sheet .information-area { font-size: .8rem; font-style: italic; }
+[data-ornatus="elysium"].wod-sheet .sheet-area { border: 0; padding: 2px 6px; margin-bottom: 6px; }
+
+/* No leaders: the air between the lines does the work. */
+[data-ornatus="elysium"].wod-sheet :is(.ability-statArea > .clearareaBox, .attribute-rowheight, .virtue-row) { background: none; }
+
+/* Small ink dots; drops for blood */
+[data-ornatus="elysium"].wod-sheet .resource-value { white-space: nowrap; }
+[data-ornatus="elysium"].wod-sheet .resource-value .resource-value-step { height: 12px; scale: 1; width: 12px; }
+[data-ornatus="elysium"].wod-sheet .resource-counter:not(.healthbox, .health) .resource-value-step { height: 12px; margin-right: 4px; width: 12px; }
+[data-ornatus="elysium"].wod-sheet .resource-counter[data-key="bloodpool"] .resource-value-step {
+  background: var(--or-shape-drop-empty) center / contain no-repeat;
+  border: 0;
+  border-radius: 0;
+  height: 20px;
+  margin: 0 2px;
+  width: 14px;
+}
+[data-ornatus="elysium"].wod-sheet .resource-counter[data-key="bloodpool"] .resource-value-step[data-state="x"] { background: var(--or-shape-drop) center / contain no-repeat; }
+
+/* ---- With the portrait: only the current PC sheet, on a screen wide enough ---- */
+.ornatus-portrait-sheet .ornatus-decor { display: none; }
+
+@media (min-width: 1250px) {
+  .ornatus-portrait-sheet .ornatus-decor { display: block; }
+  .ornatus-portrait-sheet.wod-sheet.pc-actor:not(.minimized) { min-height: min(900px, 100vh); min-width: 1240px; }
+  .ornatus-portrait-sheet.minimized > .ornatus-portrait { display: none; }
+
+  .ornatus-portrait-sheet > .window-content { overflow: hidden; padding: 24px 32px 18px 410px; position: relative; }
+  .ornatus-portrait-sheet > .window-content::after {
+    border: 60px solid transparent;
+    border-image: var(--or-shape-frame) 60 / 60px;
+    content: "";
+    inset: 3px;
+    pointer-events: none;
+    position: absolute;
+  }
+  .ornatus-portrait-sheet.wod20 section.tab { margin-left: 0; min-height: 0; }
+  .ornatus-portrait-sheet.wod20 section.tab.active { flex: 1 1 0; }
+  .ornatus-portrait-sheet.wod-sheet.wod20 .sheet-inner-area { min-height: 0; padding: 0; width: 100%; }
+
+  /* The portrait, over the parchment, under the icons */
+  .ornatus-portrait {
+    bottom: 0;
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    top: var(--header-height, 36px);
+    width: 440px;
+  }
+  .ornatus-portrait::before {
+    background: radial-gradient(70% 50% at 50% 30%, color-mix(in oklab, var(--or-tint), #1a1210 70%), #0d0a09);
+    content: "";
+    inset: 0;
+    mask: var(--or-shape-melt) 0 0 / 100% 100% no-repeat, linear-gradient(to left, transparent, #000 28%);
+    mask-composite: intersect;
+    position: absolute;
+  }
+  .ornatus-portrait-media {
+    border: 0;
+    height: 100%;
+    inset: 0;
+    mask: var(--or-shape-melt) 0 0 / 100% 100% no-repeat, linear-gradient(to left, transparent, #000 28%);
+    mask-composite: intersect;
+    object-fit: cover;
+    object-position: 50% 15%;
+    position: absolute;
+    width: 100%;
+  }
+  /* Darkens top and bottom, so that the name and the icons read on any picture */
+  .ornatus-portrait::after {
+    background: linear-gradient(#0d0a09d9, transparent 24%, transparent 55%, #0d0a09e6 96%);
+    content: "";
+    inset: 0;
+    mask: var(--or-shape-melt) 0 0 / 100% 100% no-repeat, linear-gradient(to left, transparent, #000 28%);
+    mask-composite: intersect;
+    position: absolute;
+  }
+  .ornatus-nameplate { color: #e8d9b8; left: 28px; position: absolute; text-align: center; text-shadow: 0 1px 6px #000, 0 0 2px #000; top: 30px; width: 285px; z-index: 1; }
+  .ornatus-name { font: 600 2.1rem/1 var(--or-font-title); letter-spacing: .06em; text-wrap: balance; }
+  .ornatus-line { align-items: center; color: var(--or-gold); display: flex; font: 600 1.05rem/1.2 var(--or-font-title); gap: 10px; letter-spacing: .22em; margin-top: 8px; }
+  .ornatus-line::before, .ornatus-line::after { background: linear-gradient(to left, var(--or-gold), transparent); content: ""; flex: 1; height: 1px; }
+  .ornatus-line::after { background: linear-gradient(to right, var(--or-gold), transparent); }
+
+  /* Icons: a chain of gilt medallions along the edge */
+  .ornatus-portrait-sheet .tabs-container { bottom: 26px; left: 24px; position: absolute; z-index: 2; }
+  .ornatus-portrait-sheet.wod-sheet .sheet-tabs { align-items: center; border: 0; display: flex; gap: 7px; }
+  .ornatus-portrait-sheet.wod-sheet .sheet-tabs::before { background: var(--or-gold); content: ""; inset: 10px auto 10px 50%; position: absolute; width: 1px; z-index: -1; }
+  .ornatus-portrait-sheet .tab > .pullRight:has([data-area^="microicons"]) { bottom: 26px; left: 76px; position: absolute; z-index: 2; }
+  .ornatus-portrait-sheet [data-area^="microicons"] { flex-direction: row !important; gap: 8px; }
+  .ornatus-portrait-sheet.wod-sheet :is(.tabs .actorv2, .tabs a.item, .macroBtn, .lock-btn, .specialty-toggle) {
+    background: #14100e;
+    border: 1px solid var(--or-gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #14100e, 0 1px 6px #000;
+    box-sizing: border-box;
+    color: var(--or-icon-glyph);
+    display: grid;
+    height: 32px;
+    margin: 0;
+    overflow: hidden;
+    padding: 5px;
+    place-items: center;
+    width: 32px;
+  }
+  .ornatus-portrait-sheet.wod-sheet :is(.navicon, .tabs .item, .macroBtn) svg { display: block; height: 22px !important; width: 22px !important; } /* the system sizes them inline */
+  .ornatus-portrait-sheet .navicon { display: contents; }
+  .ornatus-portrait-sheet.wod-sheet :is(.tabs .actorv2, .tabs a.item, .macroBtn, .lock-btn):hover { border-color: #f3deac; }
+  .ornatus-portrait-sheet.wod-sheet .tabs .actorv2.active {
+    background: var(--or-accent);
+    border-color: #f3deac;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #14100e, 0 0 12px 2px var(--or-gold);
+    --or-icon-plate: var(--or-accent);
+    --or-icon-glyph: #fff3d8;
+  }
+
+  .ornatus-portrait-sheet.wod-sheet i.createicon { bottom: 68px; font-size: 15px; left: 76px; right: auto; scale: 1; z-index: 2; }
+
+  /* Main tab: identity and pools, attributes, abilities, then everything else on one line */
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-inner-area {
+    display: grid;
+    gap: 6px 0;
+    grid-template: "identity identity pools" auto "virtues health pools" 1fr "attributes attributes attributes" auto "abilities abilities abilities" auto "powers backgrounds backgrounds" auto / 1fr 1fr 244px;
+  }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area { margin: 0; padding: 0; }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(1) { grid-area: attributes; }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(2) { grid-area: abilities; }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(3),
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(3) > .clearareaBox { display: contents; }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(3) > .clearareaBox > div { box-sizing: border-box; height: auto !important; width: auto !important; }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(3) > .clearareaBox > div:nth-of-type(1) { grid-area: virtues; padding: 0 20px 0 14px; }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(3) > .clearareaBox > div:nth-of-type(2) {
+    border: 24px solid transparent;
+    border-image: var(--or-shape-box) 24 / 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    grid-area: pools;
+    justify-content: space-evenly;
+    margin: 0;
+    padding: 0;
+  }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(3) > .clearareaBox > div:nth-of-type(2) > * { margin-inline: -16px; min-width: 0; width: auto; }
+  .ornatus-portrait-sheet .sheet-banner-text { flex: none; }
+  .ornatus-portrait-sheet section[data-tab="stats"] .sheet-area:nth-of-type(3) > .clearareaBox > div:nth-of-type(3) { grid-area: health; padding-right: 26px; }
+  /* Thin rules between columns, as in a printed book */
+  .ornatus-portrait-sheet section[data-tab="stats"] :is(.attribute-statArea, .ability-statArea):not(.headlineGroup) + :is(.attribute-statArea, .ability-statArea) { border-left: 1px solid var(--or-line); }
+  .ornatus-portrait-sheet section[data-tab="stats"] :is(.attribute-statArea, .ability-statArea) { box-sizing: border-box; padding-inline: 14px; width: 33.33%; }
+  .ornatus-portrait-sheet .ability-statArea > .clearareaBox { min-height: 18px; }
+  .ornatus-portrait-sheet .ability-statArea .resource-value { translate: 0 1px; }
+  .ornatus-portrait-sheet .specialty-trait-name { white-space: nowrap; width: auto; }
+  .ornatus-portrait-sheet .healthBox > .headlineGroup { margin-block: 2px 0 !important; }
+  .ornatus-portrait-sheet .virtue-row { align-items: center; display: flex; justify-content: space-between; }
+  .ornatus-portrait-sheet .virtue-row > * { width: auto; }
+
+  .ornatus-identity { grid-area: identity; padding: 0 26px 0 14px; }
+  .ornatus-fields { margin: 0; }
+  .ornatus-fields.two { column-gap: 24px; display: grid; grid-template-columns: 1fr 1fr; }
+  .ornatus-fields > div { align-items: baseline; display: flex; gap: 10px; min-height: 22px; }
+  .ornatus-fields dt { color: var(--or-accent); font: 700 1rem/1.2 var(--or-font-title); min-width: 118px; }
+  .ornatus-fields dt::after { content: "\00a0:"; }
+  .ornatus-fields dd {
+    border-bottom: 1px solid var(--or-line);
+    flex: 1;
+    font: italic 600 1.2rem/1.15 "Ornatus Cormorant", serif;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding-left: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ornatus-ratings { padding: 0 14px; }
+  .ornatus-ratings-powers { grid-area: powers; }
+  .ornatus-ratings-feature { columns: 2; column-gap: 28px; grid-area: backgrounds; }
+  .ornatus-ratings-feature .ornatus-heading { column-span: all; }
+  .ornatus-rating { align-items: center; display: flex; font-size: .92rem; gap: 8px; justify-content: space-between; min-height: 20px; }
+  .ornatus-rating-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ornatus-dots { display: flex; flex: none; gap: 3px; }
+  .ornatus-dots i { border: 1px solid var(--or-dot-line); border-radius: 50%; height: 11px; width: 11px; }
+  .ornatus-dots .on { background: var(--or-dot-on); }
+}

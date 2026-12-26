@@ -1,0 +1,16 @@
+{
+  "ORNATUS.Skin.nocturne": "Nocturne",
+  "ORNATUS.Skin.velin": "Vélin",
+  "ORNATUS.Skin.dossier": "Dossier",
+  "ORNATUS.Skin.elysium": "Élysée",
+  "ORNATUS.Decor.Identity": "Personnage",
+  "ORNATUS.Picker.Title": "Skin de la fiche",
+  "ORNATUS.Picker.Open": "Changer de skin",
+  "ORNATUS.Picker.Default": "Celui de la table",
+  "ORNATUS.Picker.None": "Fiche d'origine",
+  "ORNATUS.Picker.Everyone": "Utiliser ce skin pour toute la table",
+  "ORNATUS.Settings.Default.Name": "Skin de la table",
+  "ORNATUS.Settings.Default.Hint": "Porté par toutes les fiches qui n'ont pas leur propre skin.",
+  "ORNATUS.Settings.Players.Name": "Les joueurs choisissent leur skin",
+  "ORNATUS.Settings.Players.Hint": "Chaque joueur peut changer le skin des personnages qu'il possède, depuis l'en-tête de la fiche."
+}
